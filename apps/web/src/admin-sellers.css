@@ -1,0 +1,8 @@
+.seller-admin-form { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; padding: 18px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 12px; background: #fff; }
+.seller-admin-form h3 { flex-basis: 100%; margin: 0; }
+.seller-admin-form label { flex: 1 1 200px; margin: 0; }
+.seller-admin-form input { width: 100%; min-height: 42px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 8px; }
+.seller-admin-form button, .seller-admin-card button { min-height: 42px; border: 0; border-radius: 999px; padding: 10px 16px; background: var(--zq-primary, #2050c4); color: #fff; font-weight: 700; }
+.seller-admin-card { border: 1px solid var(--zq-line, #dfe5f0); border-radius: 12px; }
+.seller-admin-card h3 { margin-top: 0; }
+.seller-notice { padding: 12px; border-radius: 9px; background: var(--zq-tint, #edf3ff); }

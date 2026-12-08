@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Zanqela",
+    "slug": "noor-market",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "jsEngine": "jsc",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#f6f8fc"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}

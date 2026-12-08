@@ -1,0 +1,65 @@
+services:
+  migrate:
+    build: .
+    command: ["node", "scripts/migrate-postgres.js"]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL for the managed PostgreSQL database}
+    restart: "no"
+  store:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL for the managed PostgreSQL database}
+      NOOR_PUBLIC_URL: https://${NOOR_DOMAIN:?Set NOOR_DOMAIN}
+      NOOR_CORS_ORIGIN: https://${NOOR_DOMAIN:?Set NOOR_DOMAIN}
+      NOOR_TRUST_PROXY_HOPS: "1"
+      NOOR_SMTP_HOST: ${NOOR_SMTP_HOST:?Set NOOR_SMTP_HOST}
+      NOOR_SMTP_PORT: ${NOOR_SMTP_PORT:-587}
+      NOOR_SMTP_USER: ${NOOR_SMTP_USER:?Set NOOR_SMTP_USER}
+      NOOR_SMTP_PASSWORD: ${NOOR_SMTP_PASSWORD:?Set NOOR_SMTP_PASSWORD}
+      NOOR_SMTP_SECURE: ${NOOR_SMTP_SECURE:-false}
+      NOOR_MAIL_FROM: ${NOOR_MAIL_FROM:?Set NOOR_MAIL_FROM}
+      # Use test credentials until the merchant's live integration is approved.
+      NOOR_PAYMOB_MODE: ${NOOR_PAYMOB_MODE:-}
+      NOOR_PAYMOB_SECRET_KEY: ${NOOR_PAYMOB_SECRET_KEY:-}
+      NOOR_PAYMOB_PUBLIC_KEY: ${NOOR_PAYMOB_PUBLIC_KEY:-}
+      NOOR_PAYMOB_HMAC_SECRET: ${NOOR_PAYMOB_HMAC_SECRET:-}
+      NOOR_PAYMOB_INTEGRATION_ID: ${NOOR_PAYMOB_INTEGRATION_ID:-}
+      # Keep Bosta disabled until the integration is validated with an account.
+      NOOR_BOSTA_ENABLED: ${NOOR_BOSTA_ENABLED:-false}
+      NOOR_BOSTA_API_KEY: ${NOOR_BOSTA_API_KEY:-}
+      NOOR_BOSTA_SELLER_MODE: ${NOOR_BOSTA_SELLER_MODE:-disabled}
+      NOOR_BOSTA_SELLER_COD_POLICY: ${NOOR_BOSTA_SELLER_COD_POLICY:-}
+      NOOR_BOSTA_SELLER_PREPAID_ENABLED: ${NOOR_BOSTA_SELLER_PREPAID_ENABLED:-false}
+      NOOR_BOSTA_TRACKING_MODE: ${NOOR_BOSTA_TRACKING_MODE:-disabled}
+      NOOR_BOSTA_TRACKING_API_KEY: ${NOOR_BOSTA_TRACKING_API_KEY:-}
+      # Paymob Send is separate from checkout. Leave seller transfers disabled until approved.
+      NOOR_SELLER_PAYOUT_MODE: ${NOOR_SELLER_PAYOUT_MODE:-disabled}
+      NOOR_SELLER_PAYOUT_HOLD_DAYS: ${NOOR_SELLER_PAYOUT_HOLD_DAYS:-30}
+      NOOR_PAYMOB_PAYOUT_CLIENT_ID: ${NOOR_PAYMOB_PAYOUT_CLIENT_ID:-}
+      NOOR_PAYMOB_PAYOUT_CLIENT_SECRET: ${NOOR_PAYMOB_PAYOUT_CLIENT_SECRET:-}
+      NOOR_PAYMOB_PAYOUT_USERNAME: ${NOOR_PAYMOB_PAYOUT_USERNAME:-}
+      NOOR_PAYMOB_PAYOUT_PASSWORD: ${NOOR_PAYMOB_PAYOUT_PASSWORD:-}
+      NOOR_PAYMOB_PAYOUT_WALLETS: ${NOOR_PAYMOB_PAYOUT_WALLETS:-}
+      NOOR_EGYPT_DELIVERY_EGP: ${NOOR_EGYPT_DELIVERY_EGP:?Set NOOR_EGYPT_DELIVERY_EGP}
+      NOOR_EGYPT_DELIVERY_VAT_BPS: ${NOOR_EGYPT_DELIVERY_VAT_BPS:?Set NOOR_EGYPT_DELIVERY_VAT_BPS}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      NOOR_DOMAIN: ${NOOR_DOMAIN:?Set NOOR_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - store
+volumes:
+  caddy-data:
+  caddy-config:

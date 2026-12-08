@@ -1,0 +1,8 @@
+node_modules/
+.expo/
+dist/
+.next/
+.env*
+apps/api/data/
+package-lock.old.json
+package-lock-*-backup.json

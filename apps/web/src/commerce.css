@@ -1,0 +1,126 @@
+/* Customer journey surfaces share the storefront's fashion typography and palette. */
+body:has(.drawer-backdrop) { overflow: hidden; }
+
+.cart-drawer {
+  width: min(520px, 100%);
+  padding: clamp(22px, 3.2vw, 36px);
+  background: var(--zq-surface, #fff);
+  color: var(--zq-ink, #17233c);
+}
+.cart-drawer .drawer-header { padding-bottom: 22px; border-bottom: 1px solid var(--zq-line, #dfe5f0); }
+.cart-drawer .drawer-header h2 { margin: 4px 0 0; font-size: clamp(25px, 3vw, 30px); line-height: 1.15; letter-spacing: -.045em; }
+.cart-drawer .drawer-header h2 span { color: var(--zq-muted, #5c6880); font-size: 13px; letter-spacing: 0; }
+.cart-drawer .drawer-header .eyebrow { color: var(--zq-primary, #2050c4); letter-spacing: .12em; }
+.cart-drawer .drawer-header .icon-button { background: var(--zq-surface, #fff); border-color: var(--zq-line, #dfe5f0); }
+.cart-drawer .dark-button { justify-content: center; min-height: 49px; background: var(--zq-primary, #2050c4); color: #fff; font-size: 13px; }
+.cart-drawer .dark-button svg { flex: none; }
+.cart-drawer .dark-button:disabled { opacity: .55; }
+.cart-drawer :is(button,input,textarea,summary,a):focus-visible { outline: 3px solid #79a6ff; outline-offset: 3px; }
+
+/* A more image-led, easy-to-scan bag with clear quantity controls. */
+.cart-drawer .cart-lines { min-height: 0; padding-block: 4px; }
+.cart-drawer .cart-line { position: relative; gap: 16px; margin: 12px 0; padding: 14px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 12px; background: var(--zq-surface, #fff); }
+.cart-drawer .cart-line > img { width: 92px; height: 110px; flex: none; border-radius: 7px; background: var(--zq-canvas, #f6f8fc); object-fit: cover; }
+.cart-drawer .cart-line-copy { gap: 6px; min-width: 0; }
+.cart-drawer .cart-line-copy > strong { color: var(--zq-ink, #17233c); font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.cart-drawer .cart-line-copy > small { color: var(--zq-muted, #5c6880); font-size: 11px; }
+.cart-drawer .cart-line > b { color: var(--zq-ink, #17233c); font-size: 13px; }
+.cart-drawer .qty { width: fit-content; gap: 0; margin-top: 6px; overflow: hidden; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 999px; background: #fff; }
+.cart-drawer .qty button { width: 32px; height: 32px; border: 0; border-radius: 0; background: transparent; color: var(--zq-ink, #17233c); }
+.cart-drawer .qty span { min-width: 24px; text-align: center; font-size: 12px; font-weight: 700; }
+.cart-drawer .cart-summary { margin-top: 18px; padding-top: 20px; border-color: var(--zq-line, #dfe5f0); }
+.cart-drawer .cart-summary > div { align-items: baseline; font-size: 14px; }
+.cart-drawer .cart-summary > div strong { font-size: 18px; }
+.cart-drawer .cart-summary > small { margin: 10px 0 17px; color: var(--zq-muted, #5c6880); font-size: 12px; }
+.cart-drawer .empty-bag { max-width: 330px; }
+.cart-drawer .empty-bag h3 { font-size: 23px; line-height: 1.25; }
+.cart-drawer .empty-bag p { font-size: 13px; line-height: 1.6; }
+.cart-drawer .empty-bag button { margin: 6px auto; }
+
+/* Separate the order summary, payment and delivery details without changing checkout behavior. */
+.checkout-journey { gap: 14px; padding-top: 24px; }
+.checkout-summary { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 14px; background: var(--zq-canvas, #f6f8fc); }
+.checkout-summary h3, .checkout-section-title { margin: 0; color: var(--zq-ink, #17233c); font-size: 16px; line-height: 1.3; }
+.checkout-summary h3 { margin-bottom: 3px; }
+.checkout-summary p { color: var(--zq-muted, #5c6880); font-size: 13px; }
+.checkout-summary > p:last-child { padding-top: 12px; border-top: 1px solid var(--zq-line, #dfe5f0); color: var(--zq-ink, #17233c); font-weight: 700; }
+.checkout-summary > p:last-child strong { font-size: 16px; }
+.checkout-journey > p { color: var(--zq-muted, #5c6880); }
+.checkout-journey .payment-methods { gap: 8px; padding: 15px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 14px; background: #fff; }
+.checkout-journey .payment-methods legend { padding-inline: 5px; color: var(--zq-ink, #17233c); font-size: 15px; }
+.checkout-journey .payment-methods label { min-height: 42px; padding: 8px 10px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 8px; color: var(--zq-ink, #17233c); }
+.checkout-journey .payment-methods label:has(input:checked) { border-color: var(--zq-primary, #2050c4); background: var(--zq-tint, #edf3ff); }
+.checkout-journey .payment-methods input { accent-color: var(--zq-primary, #2050c4); }
+.checkout-journey .checkout-section-title { margin-top: 7px; padding-top: 17px; border-top: 1px solid var(--zq-line, #dfe5f0); }
+.cart-drawer .checkout-form label { color: var(--zq-ink, #17233c); font-size: 12px; }
+.cart-drawer .checkout-form :is(input:not([type="radio"]),textarea) { min-height: 48px; border-color: var(--zq-line, #dfe5f0); border-radius: 8px; background: #fbfcfe; }
+.cart-drawer .checkout-form :is(input:not([type="radio"]),textarea):focus { border-color: var(--zq-primary, #2050c4); background: #fff; }
+.checkout-journey .checkout-back { justify-self: start; color: var(--zq-primary, #2050c4); font-weight: 700; }
+
+/* Profile, verification and order history read as distinct account panels. */
+.cart-drawer .account-profile, .cart-drawer .return-request { padding: 16px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 12px; background: var(--zq-canvas, #f6f8fc); }
+.cart-drawer :is(.account-profile,.return-request) summary { color: var(--zq-ink, #17233c); line-height: 1.4; text-decoration: none; }
+.cart-drawer .verification-status { margin-block: 12px; border: 1px solid #d5e4fa; background: var(--zq-tint, #edf3ff); }
+.cart-drawer .orders-heading { gap: 12px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--zq-line, #dfe5f0); }
+.cart-drawer .orders-heading h3 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+/* Account history shares cart-lines markup but must grow with the drawer so
+   long order lists and the sign-out control use one scroll area. */
+.cart-drawer .orders-heading + .cart-lines { flex: 0 0 auto; overflow: visible; margin-bottom: 16px; }
+.cart-drawer .order-card { margin: 12px 0; padding: 17px; border-color: var(--zq-line, #dfe5f0); border-radius: 12px; }
+.cart-drawer .order-card-top { gap: 10px; align-items: baseline; }
+.cart-drawer .order-card-top strong { color: var(--zq-primary, #2050c4); font-size: 13px; }
+.cart-drawer .order-card-top span { color: var(--zq-ink, #17233c); font-size: 15px; font-weight: 700; }
+.cart-drawer .order-progress { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 18px 0; padding: 0; list-style: none; }
+.cart-drawer .order-progress li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0; color: var(--zq-muted, #5c6880); text-align: center; font-size: 10px; line-height: 1.35; }
+.cart-drawer .order-progress li:not(:last-child)::after { content: ''; position: absolute; z-index: 0; top: 10px; inset-inline-start: 50%; width: 100%; height: 2px; background: var(--zq-line, #dfe5f0); }
+.cart-drawer .order-progress li[data-state="complete"]::after { background: var(--zq-primary, #2050c4); }
+.cart-drawer .order-progress-marker { position: relative; z-index: 1; display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid var(--zq-line, #dfe5f0); border-radius: 50%; background: #fff; color: var(--zq-muted, #5c6880); font-size: 11px; font-weight: 800; }
+.cart-drawer .order-progress li:is([data-state="complete"],[data-state="current"]) .order-progress-marker { border-color: var(--zq-primary, #2050c4); background: var(--zq-primary, #2050c4); color: #fff; }
+.cart-drawer .order-progress li[data-state="current"] { color: var(--zq-ink, #17233c); font-weight: 700; }
+.cart-drawer .order-progress li span:nth-child(2) { overflow-wrap: anywhere; }
+.cart-drawer .order-progress-accessible { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.cart-drawer .order-exception { margin: 14px 0; padding: 11px 13px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 8px; background: var(--zq-canvas, #f6f8fc); color: var(--zq-ink, #17233c); font-size: 12px; font-weight: 700; }
+.cart-drawer .order-card small { font-size: 11px; line-height: 1.5; }
+.cart-drawer .order-card :is(ul,p) { color: var(--zq-muted, #5c6880); font-size: 12px; line-height: 1.6; }
+.cart-drawer .order-card button { margin-block: 4px; margin-inline-end: 6px; }
+.cart-drawer .order-card a, .cart-drawer .checkout-form a { color: var(--zq-primary, #2050c4); }
+
+@media (max-width: 420px) {
+  .cart-drawer { padding: 20px; }
+  .cart-drawer .cart-line { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px 12px; }
+  .cart-drawer .cart-line > img { grid-row: span 2; width: 76px; height: 94px; }
+  .cart-drawer .cart-line > b { grid-column: 2; }
+  .cart-drawer .order-progress {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--zq-line);
+    border-radius: 12px;
+    background: var(--zq-surface);
+  }
+  .cart-drawer .order-progress li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    gap: 9px;
+    text-align: start;
+    font-size: 12px;
+  }
+  .cart-drawer .order-progress li::after { display: none; }
+  .cart-drawer .order-progress-accessible {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    color: var(--zq-muted);
+    font-size: 10px;
+    font-weight: 400;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cart-drawer :is(button, input, textarea, summary) { transition: background-color var(--zq-motion-fast), border-color var(--zq-motion-fast), box-shadow var(--zq-motion-fast), transform var(--zq-motion-fast) var(--zq-motion-ease); }
+  @media (hover: hover) { .cart-drawer button:not(:disabled):hover { border-color: var(--zq-primary, #2050c4); } }
+  :is(.cart-drawer, .detail-dialog) .dark-button:active:not(:disabled) { transform: scale(var(--zq-press-scale)); }
+}
+@media (prefers-reduced-motion: reduce) { .cart-drawer :is(button, input, textarea, summary) { transition: none; } }

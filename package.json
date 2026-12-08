@@ -1,0 +1,22 @@
+{
+  "name": "noor-marketplace",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "api": "npm run start --workspace @noor/api",
+    "web": "npm run dev --workspace @noor/web",
+    "mobile": "npm run start --workspace @noor/mobile --"
+  },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "11.0.9"
+    }
+  },
+  "devDependencies": {
+    "minimatch": "11.0.9"
+  }
+}

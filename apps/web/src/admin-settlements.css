@@ -1,0 +1,20 @@
+.settlements-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.settlements-header h2 { margin-block: 10px; }
+.settlements-notice, .settlements-status { padding: 12px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 9px; background: var(--zq-tint, #edf3ff); color: var(--zq-ink, #17233c); }
+.settlements-form, .seller-bosta-form { display: grid; gap: 10px; }
+.settlements-form { padding: 18px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 12px; background: #fff; }
+.settlements-form :is(h3,p), .seller-bosta-form p { margin: 0; }
+.settlement-card { border: 1px solid var(--zq-line, #dfe5f0); border-radius: 12px; overflow-wrap: anywhere; }
+.settlement-card :is(h3,h4) { margin: 0 0 8px; }
+.settlement-card p { margin-block: 5px; }
+.settlements-form label, .seller-bosta-form label { margin: 0; max-width: 550px; }
+.seller-bosta-form label[hidden] { display: none; }
+:is(.settlements-form,.seller-bosta-form) :is(input:not([type="checkbox"]),select) { width: 100%; min-height: 42px; box-sizing: border-box; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 8px; }
+.settlements-checkbox { display: flex; align-items: baseline; gap: 8px; margin-block: 8px; }
+.settlements-checkbox input { flex: 0 0 auto; width: auto; margin: 0; }
+:is(.settlements-form,.seller-bosta-form,.settlements-send) button { justify-self: start; max-width: 100%; min-height: 42px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 999px; background: #fff; color: var(--zq-primary, #2050c4); font-weight: 700; }
+.settlements-send button { color: #8c241b; border-color: #dfbbb6; }
+:is(.settlements-form,.seller-bosta-form,.settlements-send,.settlements-header,.settlement-card) button:disabled { opacity: .5; cursor: not-allowed; }
+.seller-bosta-location { margin-block-start: 14px; padding-block-start: 10px; border-block-start: 1px solid var(--zq-line, #dfe5f0); }
+.seller-bosta-location summary { cursor: pointer; font-weight: 700; }
+:is(.settlements-form,.seller-bosta-form,.settlements-send,.settlements-header,.settlement-card) :is(input,select,button):focus-visible { outline: 3px solid #79a6ff; outline-offset: 3px; }

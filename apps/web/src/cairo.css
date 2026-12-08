@@ -1,0 +1,4 @@
+/* Bundled Cairo faces are also used by the mobile app. */
+@font-face{font-family:'Cairo';src:url('../../mobile/assets/fonts/Cairo-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Cairo';src:url('../../mobile/assets/fonts/Cairo-Bold.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
+html[lang="ar"] body,html[lang="ar"] body :is(button,input,textarea,select,h1,h2,h3,h4,p,span,small,strong,li,dt,dd,label){font-family:'Cairo',sans-serif}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#2050c4">
+  <link rel="icon" href="/zanqela-icon.svg" type="image/svg+xml">
+  <title>Site Admin · Zanqela</title>
+</head>
+<body class="portal">
+  <header class="portal-header">
+    <div class="portal-frame portal-bar">
+      <a class="portal-brand" href="/" aria-label="Zanqela home">zanqela<span>.</span></a>
+      <a class="portal-store-link" href="/">Return to store <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="portal-frame portal-main">
+    <header class="portal-hero">
+      <h1>Site Admin</h1>
+      <p>Manage orders, products, sellers, and providers.</p>
+    </header>
+    <form id="login" class="portal-sign-in" aria-labelledby="admin-sign-in">
+      <h2 id="admin-sign-in">Sign in</h2>
+      <label>Administrator email<input id="email" type="email" required autocomplete="username"></label>
+      <label>Password<input id="password" type="password" required autocomplete="current-password"></label>
+      <button type="submit">Sign in</button>
+    </form>
+    <div id="navigation" hidden>
+      <nav class="portal-nav" aria-label="Site Admin sections">
+        <button data-page="orders" aria-current="page">Orders</button>
+        <button data-page="products">Products</button>
+        <button data-page="customers">Customers</button>
+        <button data-page="sellers">Sellers</button>
+        <button data-page="seller-courier">Seller courier</button>
+        <button data-page="settlements">Seller settlements</button>
+        <button data-page="test-payouts">Test payouts</button>
+        <button data-page="providers">Providers</button>
+        <button data-page="notifications">Notifications</button>
+        <button data-page="audit">Activity</button>
+        <button id="logout">Sign out</button>
+      </nav>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+    <section id="orders" aria-label="Administration workspace"></section>
+  </main>
+  <script type="module" src="/src/admin.js"></script>
+</body>
+</html>

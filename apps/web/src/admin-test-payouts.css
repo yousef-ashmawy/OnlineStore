@@ -1,0 +1,11 @@
+.test-payout-note, .test-payout-notice { padding: 14px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 10px; background: var(--zq-tint, #edf3ff); color: var(--zq-ink, #17233c); line-height: 1.5; }
+.test-payout-form { padding: 18px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 12px; background: #fff; }
+.test-payout-form h3 { margin-top: 0; }
+.test-payout-form label { display: grid; max-width: 550px; margin: 12px 0; gap: 6px; }
+.test-payout-form input { min-height: 42px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 8px; }
+.test-payout-form button { min-height: 42px; margin-inline-end: 8px; padding: 9px 14px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 999px; background: #fff; color: var(--zq-primary, #2050c4); font-weight: 700; }
+.test-payout-form button:disabled { opacity: .5; cursor: not-allowed; }
+.test-payout-card { border: 1px solid var(--zq-line, #dfe5f0); border-radius: 12px; overflow-wrap: anywhere; }
+.test-payout-card h4 { margin: 0 0 8px; color: var(--zq-ink, #17233c); }
+.test-payout-card p { margin: 5px 0; }
+.test-payout-form :is(input,button):focus-visible { outline: 3px solid #79a6ff; outline-offset: 3px; }

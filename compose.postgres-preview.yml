@@ -1,0 +1,40 @@
+# Local development only. This is not a production deployment configuration.
+services:
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: zanqela_preview
+      POSTGRES_USER: zanqela_preview
+      POSTGRES_PASSWORD: ${ZANQELA_PREVIEW_DB_PASSWORD:?Set ZANQELA_PREVIEW_DB_PASSWORD}
+    volumes:
+      - postgres-preview-data:/var/lib/postgresql
+      - ./apps/api/migrations/001-postgres.sql:/docker-entrypoint-initdb.d/001.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zanqela_preview -d zanqela_preview"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  store:
+    build:
+      context: .
+      dockerfile: Dockerfile.postgres-preview
+    environment:
+      PGHOST: database
+      PGPORT: "5432"
+      PGDATABASE: zanqela_preview
+      PGUSER: zanqela_preview
+      PGPASSWORD: ${ZANQELA_PREVIEW_DB_PASSWORD:?Set ZANQELA_PREVIEW_DB_PASSWORD}
+      NOOR_PUBLIC_URL: ${NOOR_PUBLIC_URL:-http://localhost:4001}
+      NOOR_CORS_ORIGIN: ${NOOR_CORS_ORIGIN:-http://localhost:4001}
+      NOOR_PAYMOB_MODE: ${NOOR_PAYMOB_MODE:-}
+      NOOR_PAYMOB_SECRET_KEY: ${NOOR_PAYMOB_SECRET_KEY:-}
+      NOOR_PAYMOB_PUBLIC_KEY: ${NOOR_PAYMOB_PUBLIC_KEY:-}
+      NOOR_PAYMOB_HMAC_SECRET: ${NOOR_PAYMOB_HMAC_SECRET:-}
+      NOOR_PAYMOB_INTEGRATION_ID: ${NOOR_PAYMOB_INTEGRATION_ID:-}
+    ports:
+      - "127.0.0.1:4001:4000"
+    depends_on:
+      database:
+        condition: service_healthy
+volumes:
+  postgres-preview-data:

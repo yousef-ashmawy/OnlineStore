@@ -1,0 +1,6 @@
+// Editorial category links; no discounts or delivery promises are implied.
+export const heroSlides = [
+  { id: 'electronics', title: 'Everyday tech.', titleAr: 'تقنية كل يوم.', accent: 'Made for you.', accentAr: 'اختيارات تناسبك.', copy: 'Explore electronics for your everyday.', copyAr: 'اكتشف الإلكترونيات المناسبة لاحتياجاتك اليومية.', action: 'Shop electronics', actionAr: 'تسوق الإلكترونيات', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=85' },
+  { id: 'fashion', title: 'Find your style.', titleAr: 'اكتشف أسلوبك.', accent: 'Every day.', accentAr: 'كل يوم.', copy: 'Discover fashion picks for your wardrobe.', copyAr: 'اكتشف اختيارات الأزياء لخزانة ملابسك.', action: 'Shop fashion', actionAr: 'تسوق الأزياء', image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85' },
+  { id: 'home', title: 'Make it home.', titleAr: 'لمنزل يشبهك.', accent: 'Simply.', accentAr: 'بكل بساطة.', copy: 'Browse thoughtful finds for home and kitchen.', copyAr: 'تصفح اختيارات المنزل والمطبخ.', action: 'Shop home', actionAr: 'تسوق المنزل', image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85' }
+]

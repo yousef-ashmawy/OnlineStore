@@ -1,0 +1,34 @@
+/* Side-by-side comparison keeps real catalog facts in aligned rows. */
+.comparison-dialog { width: min(1120px, 96vw); padding: clamp(20px, 3vw, 36px); color: var(--zq-ink, #17233c); }
+.comparison-heading { align-items: flex-start; gap: 18px; }
+.comparison-heading .comparison-eyebrow { color: var(--zq-primary, #2050c4); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.comparison-heading h2 { margin: 6px 0 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; letter-spacing: -.035em; }
+.comparison-heading p { max-width: 550px; margin: 8px 0 0; color: var(--zq-muted, #5c6880); font-size: 13px; line-height: 1.5; }
+.comparison-scroll { max-width: 100%; margin-top: 20px; overflow-x: auto; overscroll-behavior-inline: contain; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 12px; }
+.comparison-scroll:focus-visible { outline: 3px solid #79a6ff; outline-offset: 3px; }
+.comparison-table { width: 100%; min-width: max-content; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.comparison-table caption { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.comparison-table :is(th,td) { padding: 14px; border-bottom: 1px solid var(--zq-line, #dfe5f0); text-align: start; vertical-align: top; }
+.comparison-table tr:last-child :is(th,td) { border-bottom: 0; }
+.comparison-table .comparison-row-label { position: sticky; inset-inline-start: 0; z-index: 1; width: 112px; min-width: 112px; background: var(--zq-canvas, #f6f8fc); color: var(--zq-ink, #17233c); font-size: 12px; font-weight: 700; }
+.comparison-table thead .comparison-row-label { z-index: 2; }
+.comparison-table .comparison-product-header { width: 205px; min-width: 205px; max-width: 250px; background: #fff; }
+.comparison-product-image { display: grid; place-items: center; height: 150px; overflow: hidden; border-radius: 8px; background: var(--zq-canvas, #f6f8fc); }
+.comparison-product-image img { width: 100%; height: 100%; object-fit: contain; }
+.comparison-product-name { display: block; min-height: 40px; margin-top: 12px; color: var(--zq-ink, #17233c); font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.comparison-product-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.comparison-dialog .comparison-product-actions button { min-height: 38px; margin: 0; padding: 7px 12px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 999px; background: #fff; color: var(--zq-ink, #17233c); font-size: 12px; }
+.comparison-dialog .comparison-product-actions button:first-child { border-color: var(--zq-primary, #2050c4); background: var(--zq-primary, #2050c4); color: #fff; }
+.comparison-table td { min-width: 205px; color: var(--zq-ink, #17233c); background: #fff; font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comparison-table .comparison-price { color: var(--zq-primary, #2050c4); font-size: 15px; font-weight: 800; }
+.comparison-bottom { display: flex; justify-content: flex-start; margin-top: 18px; }
+.comparison-dialog .comparison-bottom button { min-height: 44px; padding: 9px 17px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 999px; background: #fff; color: var(--zq-ink, #17233c); font-weight: 700; }
+.comparison-empty { margin: 24px 0; padding: 20px; border: 1px dashed var(--zq-line, #dfe5f0); border-radius: 12px; background: var(--zq-canvas, #f6f8fc); color: var(--zq-muted, #5c6880); line-height: 1.6; }
+.comparison-dialog button:focus-visible { outline: 3px solid #79a6ff; outline-offset: 3px; }
+@media (max-width: 620px) {
+  .comparison-dialog { width: 96vw; padding: 18px; }
+  .comparison-table .comparison-row-label { width: 92px; min-width: 92px; }
+  .comparison-table .comparison-product-header, .comparison-table td { min-width: 170px; }
+  .comparison-product-image { height: 125px; }
+}
+@media (prefers-reduced-motion: reduce) { .comparison-dialog, .comparison-dialog button { animation: none; transition: none; } }

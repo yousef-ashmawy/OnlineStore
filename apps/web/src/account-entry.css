@@ -1,0 +1,25 @@
+/* Account entry and return requests use the same accessible store palette. */
+.account-entry { gap: 14px; padding-top: 24px; }
+.account-entry-intro { display: grid; justify-items: start; gap: 7px; padding: 18px; border: 1px solid var(--zq-line, #dfe5f0); border-radius: 14px; background: var(--zq-canvas, #f6f8fc); }
+.account-entry-icon { display: grid; place-items: center; width: 43px; height: 43px; margin-bottom: 4px; border-radius: 13px; background: var(--zq-tint, #edf3ff); color: var(--zq-primary, #2050c4); }
+.account-entry-intro strong { color: var(--zq-ink, #17233c); font-size: 17px; }
+.account-entry .account-entry-intro p { margin: 0; color: var(--zq-muted, #5c6880); font-size: 13px; line-height: 1.5; }
+.account-entry label { color: var(--zq-ink, #17233c); }
+.account-entry input { min-height: 48px; }
+.account-password-hint, .return-reason-hint { color: var(--zq-muted, #5c6880); font-size: 11px; line-height: 1.4; }
+.account-entry .dark-button { justify-content: center; min-height: 48px; }
+.account-drawer .account-entry .account-auth-switch { display: flex; justify-content: center; min-height: 46px; border: 1px solid var(--zq-line, #dfe5f0); background: var(--zq-surface, #fff); color: var(--zq-primary, #2050c4); }
+.account-entry .account-forgot { justify-self: center; padding: 5px 8px; color: var(--zq-primary, #2050c4); font-size: 12px; font-weight: 700; }
+.return-request { padding: 16px; border-color: var(--zq-line, #dfe5f0); background: var(--zq-canvas, #f6f8fc); }
+.return-request summary { padding: 2px 0; color: var(--zq-primary, #2050c4); font-weight: 800; text-decoration: none; }
+.return-request .return-intro { margin: 14px 0 0; color: var(--zq-muted, #5c6880); font-size: 12px; line-height: 1.5; }
+.return-request .checkout-form { gap: 10px; padding-top: 12px; }
+.return-request textarea { min-height: 110px; border-color: var(--zq-line, #dfe5f0); background: var(--zq-surface, #fff); }
+.return-request small { color: var(--zq-muted, #5c6880); line-height: 1.5; }
+.return-request .dark-button { justify-content: center; width: 100%; }
+:is(.account-entry, .return-request) :is(input,textarea,button,a,summary):focus-visible { outline: 3px solid #79a6ff; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .account-entry-intro { animation: zq-entry-in var(--zq-motion-screen, 240ms) var(--zq-motion-ease, ease) both; }
+  .account-entry button, .return-request button { transition: background-color var(--zq-motion-fast, 160ms) ease, border-color var(--zq-motion-fast, 160ms) ease; }
+}
+@keyframes zq-entry-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
