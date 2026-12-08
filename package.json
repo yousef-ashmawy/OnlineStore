@@ -9,14 +9,18 @@
   "scripts": {
     "api": "npm run start --workspace @noor/api",
     "web": "npm run dev --workspace @noor/web",
-    "mobile": "npm run start --workspace @noor/mobile --"
+    "mobile": "npm run start --workspace @noor/mobile --",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   },
   "overrides": {
     "@expo/fingerprint": {
-      "minimatch": "11.0.9"
+      "minimatch": "11.0.10"
     }
   },
   "devDependencies": {
-    "minimatch": "11.0.9"
+    "minimatch": "11.0.10"
   }
 }

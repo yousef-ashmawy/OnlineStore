@@ -1,1 +1,1 @@
-{"name":"@noor/api","version":"0.1.0","private":true,"type":"module","scripts":{"start":"node src/server.js","migrate":"node scripts/migrate-postgres.js"},"dependencies":{"@noor/catalog":"0.1.0","express":"^4.21.2","nodemailer":"^10.6.1","pg":"^8.23.1"}}
+{"name":"@noor/api","version":"0.1.0","private":true,"type":"module","scripts":{"start":"node src/server.js","migrate":"node scripts/migrate-postgres.js","test":"node --test"},"dependencies":{"@noor/catalog":"0.1.0","express":"^4.21.2","nodemailer":"^10.6.1","pg":"^8.23.1"}}

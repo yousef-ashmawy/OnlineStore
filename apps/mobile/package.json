@@ -4,7 +4,8 @@
   "private": true,
   "main": "index.js",
   "scripts": {
-    "start": "expo start"
+    "start": "expo start",
+    "test": "node --test"
   },
   "dependencies": {
     "@noor/catalog": "0.1.0",
